@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yuliza Tovar Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,700;112,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  personal engineering portfolio: confident, precise, hands-on
+   IDEA   a set of engineering drawing sheets, each project framed with a title block
+   PICTURE the robot shown CAD-beside-build across the first screen
+   COLOUR Dartmouth green field, white drawing paper, ink, CAD cyan accent
+   TYPE   Archivo expanded for titles, Inter for text
+   LAYOUT name and facts across the top of a green band, the robot pair full width beneath; projects as sheets below; phone stacks title, picture, text */
+:root{color-scheme:light dark;
+--field:light-dark(#00693e,#0c2a1e);
+--fieldInk:#ffffff;
+--fieldSoft:light-dark(#cfe8db,#9cc7b2);
+--bg:light-dark(#ffffff,#0f1714);
+--paper:light-dark(#ffffff,#141f1a);
+--ink:light-dark(#12201a,#e7efe9);
+--muted:light-dark(#4b5b53,#a6b6ad);
+--rule:light-dark(#c9d3ce,#2c3a33);
+--accent:light-dark(#0e8f99,#3fd0d9);
+--tint:light-dark(#eef6f2,#17251f)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:Archivo,"Arial Narrow",sans-serif;font-stretch:112%;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:var(--field);color:var(--fieldInk);border-bottom:1px solid color-mix(in srgb,#fff 18%,transparent)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;padding:10px max(5vw,16px)}
+nav .me{font-family:Archivo,sans-serif;font-stretch:112%;font-weight:800;font-size:17px;margin-right:auto;text-decoration:none}
+nav .links{display:flex;flex-wrap:wrap;gap:2px 4px}
+nav .links a{text-decoration:none;font-size:15px;padding:10px 8px;border-radius:6px;color:var(--fieldSoft)}
+nav .links a:hover,nav .links a:focus-visible{color:#fff;background:color-mix(in srgb,#fff 12%,transparent);outline:none}
+.hero{background:var(--field);color:var(--fieldInk);padding-bottom:0}
+.heroTop{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.hero h1{font-size:clamp(40px,6vw,68px);font-weight:800}
+.hero .lede{font-size:18px;max-width:34em;margin:14px 0 0;color:#eaf5ef}
+.facts{display:grid;gap:0;border-top:1px solid color-mix(in srgb,#fff 35%,transparent)}
+.facts div{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:12px;padding:9px 0;border-bottom:1px solid color-mix(in srgb,#fff 35%,transparent);font-size:15px}
+.facts dt{color:var(--fieldSoft)}
+.facts dd{margin:0}
+.heroPic{margin-top:clamp(24px,3vw,40px);background:var(--paper);border:1px solid var(--rule);border-bottom:0;border-radius:10px 10px 0 0;padding:clamp(10px,1.6vw,18px) clamp(10px,1.6vw,18px) 0}
+.heroPic .pair{display:grid;grid-template-columns:minmax(0,1.07fr) minmax(0,1fr);gap:clamp(8px,1.2vw,14px)}
+.heroPic img{width:100%;height:auto;border-radius:6px}
+.cap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;color:var(--muted);font-size:14px;padding:10px 2px 14px}
+.sheet{border:1.5px solid var(--ink);border-radius:4px;background:var(--paper);position:relative}
+.sheetHead{display:grid;grid-template-columns:minmax(0,1fr) auto;border-bottom:1.5px solid var(--ink)}
+.sheetHead h2{font-size:clamp(28px,3.6vw,44px);font-weight:800;padding:clamp(16px,2.4vw,28px)}
+.tb{display:grid;grid-template-columns:repeat(2,minmax(0,auto));border-left:1.5px solid var(--ink);font-size:14px}
+.tb div{padding:8px 14px;border-bottom:1px solid var(--rule);border-right:1px solid var(--rule)}
+.tb div:nth-child(2n){border-right:0}
+.tb div:nth-last-child(-n+2){border-bottom:0}
+.tb span{display:block;color:var(--muted);font-size:13px}
+.tb b{font-weight:600;white-space:nowrap}
+.evo img{aspect-ratio:4/3;object-fit:contain;background:#fff}
+.evo a{display:block}
+.sheetBody{padding:clamp(16px,2.4vw,28px);display:grid;gap:clamp(20px,3vw,36px)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,3vw,40px);align-items:start}
+.cols.flip{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+h3{font-size:22px;font-weight:700;margin:0 0 8px}
+p{margin:0 0 12px;max-width:68ch}
+ul.tight{margin:0 0 12px;padding-left:1.1em}
+ul.tight li{margin:4px 0}
+.label{font-weight:600}
+figure{margin:0}
+figure img,figure video{width:100%;height:auto;border-radius:6px;border:1px solid var(--rule);background:var(--tint)}
+figcaption{color:var(--muted);font-size:14px;margin-top:6px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tall img{aspect-ratio:3/4;object-fit:cover}
+.route{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:6px 0 4px;counter-reset:s}
+.stop{position:relative;padding:34px 14px 6px 0}
+.stop::before{content:"";position:absolute;top:11px;left:0;right:0;height:4px;background:var(--rule)}
+.stop::after{content:"";position:absolute;top:4px;left:0;width:18px;height:18px;border-radius:50%;background:var(--paper);border:4px solid var(--muted)}
+.stop.fix::before{background:var(--accent)}
+.stop.fix::after{border-color:var(--accent);background:var(--accent)}
+.stop b{display:block;font-family:Archivo,sans-serif;font-stretch:112%;font-size:17px;margin-bottom:4px}
+.stop p{font-size:15px;margin:0}
+.callout{background:var(--tint);border-radius:8px;padding:clamp(16px,2vw,24px)}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:14px;margin:4px 0 14px}
+.num{border-top:3px solid var(--ink);padding-top:8px}
+.num.hi{border-color:var(--accent)}
+.num b{display:block;font-family:Archivo,sans-serif;font-stretch:112%;font-weight:800;font-size:clamp(28px,3.4vw,38px);line-height:1.05;white-space:nowrap}
+.num span{color:var(--muted);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+.chips li{border:1px solid var(--rule);border-radius:999px;padding:5px 12px;font-size:14px}
+.skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.skills h3{font-size:18px}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(20px,4vw,56px)}
+.about h2,.secTitle{font-size:clamp(32px,4vw,48px);font-weight:800}
+.secTitle{margin-bottom:18px}
+.stack{display:grid;gap:clamp(28px,4vw,48px)}
+footer{background:var(--field);color:#fff}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end}
+footer h2{font-size:clamp(32px,4vw,48px);font-weight:800}
+footer p{color:#eaf5ef}
+.contact{display:grid;gap:8px;font-size:16px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;background:#fff;color:#00693e;font-weight:600;text-decoration:none;width:max-content}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.small{font-size:13px;color:var(--fieldSoft);margin-top:24px}
+@media(max-width:900px){
+.tb b{white-space:normal}
+.heroTop,.cols,.cols.flip,.about{grid-template-columns:minmax(0,1fr)}
+.skills{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sheetHead{grid-template-columns:minmax(0,1fr)}
+.tb{border-left:0;border-top:1px solid var(--rule);grid-template-columns:repeat(4,minmax(0,1fr))}
+.tb div{border-bottom:0}
+.tb div:nth-child(2n){border-right:1px solid var(--rule)}
+.tb div:last-child{border-right:0}
+}
+@media(max-width:600px){
+nav .links{display:none}
+.heroPic .pair,.grid2,.grid3,.skills{grid-template-columns:minmax(0,1fr)}
+.tb{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tb div:nth-child(2n){border-right:0}
+.tb div:nth-child(-n+2){border-bottom:1px solid var(--rule)}
+.route{grid-template-columns:minmax(0,1fr)}
+.stop{padding:0 0 18px 34px}
+.stop::before{top:0;bottom:0;left:7px;right:auto;width:4px;height:auto}
+.stop::after{top:2px}
+footer .wrap{grid-template-columns:minmax(0,1fr)}
+.facts div{grid-template-columns:7em minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="me" href="#top">Yuliza Tovar</a>
+    <div class="links">
+      <a href="#robot">Robot</a>
+      <a href="#mechatronics">Mechatronics</a>
+      <a href="#produce">Produce device</a>
+      <a href="#bridge">Bridge</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="band hero" id="top">
+  <div class="wrap">
+    <div class="heroTop">
+      <div>
+        <h1>Mechanical engineer who designs, builds and debugs hardware</h1>
+        <p class="lede">I'm finishing my Bachelor of Engineering at Dartmouth's Thayer School. I like the whole loop: modeling a mechanism in CAD, machining and printing the parts, wiring the electronics, then testing until it works.</p>
+      </div>
+      <dl class="facts">
+        <div><dt>Studying</dt><dd>B.E., Mechanical Engineering, Thayer School of Engineering at Dartmouth (expected June 2027)</dd></div>
+        <div><dt>Prior degree</dt><dd>B.A., Engineering Sciences, Dartmouth College (2026)</dd></div>
+        <div><dt>Based in</dt><dd>Los Angeles, CA</dd></div>
+        <div><dt>Looking for</dt><dd>Mechanical, product design and hardware engineering roles</dd></div>
+      </dl>
+    </div>
+    <figure class="heroPic">
+      <div class="pair">
+        <img src="img/robot-iso.jpg" alt="Sorting robot shown as a SolidWorks assembly beside the finished physical robot" width="1028" height="800">
+        <img src="img/robot-top.jpg" alt="Top view of the robot, CAD model beside the built robot, showing gear trains, servos and sorting chute" width="962" height="750">
+      </div>
+      <figcaption class="cap"><span>Sorting robot, from SolidWorks assembly to finished build</span><a href="#robot">Read the project</a></figcaption>
+    </figure>
+  </div>
+</header>
+
+<main class="band">
+  <div class="wrap stack">
+
+    <article class="sheet" id="robot">
+      <header class="sheetHead">
+        <h2>Obstacle-course sorting robot</h2>
+        <div class="tb">
+          <div><span>Team</span><b>5 engineers</b></div>
+          <div><span>Term</span><b>Fall 2026, 10 weeks</b></div>
+          <div><span>Course</span><b>ENGS 76</b></div>
+          <div><span>Tools</span><b>SolidWorks, mill, lathe, 3D printing</b></div>
+        </div>
+      </header>
+      <div class="sheetBody">
+        <div class="cols">
+          <div>
+            <h3>The challenge</h3>
+            <p>Build the lightest robot that could climb a ramp, cross a teeter-totter and duck under a limbo bar, then pick out specific objects from a mixed pile and sort them into bins of different heights. Taller bins scored more, so the robot had to lift its load high.</p>
+            <h3>How it works</h3>
+            <p>A DC motor drives a pulley lift through a gear train, raising a collection chassis with a Y-shaped sorter. Two servo-driven arms release objects into the right bin at the height of the tallest bins. Servos also run the 3D-printed scooper, the drive wheels and a pulley drop mechanism that lowers the robot under the limbo bar.</p>
+            <h3>What I built</h3>
+            <ul class="tight">
+              <li>Designed the pulley lift gear train and the pulley drop mechanism in SolidWorks, sizing parts through torque, friction and gear ratio studies for a 2 kg payload</li>
+              <li>3D printed the lift assembly components</li>
+              <li>Milled and lathed dowel holders and stoppers from my own engineering drawings</li>
+              <li>Helped with CAD and assembly of the full robot, and with laser-cut chassis panels</li>
+            </ul>
+          </div>
+          <figure class="tall">
+            <img src="img/robot-final.jpg" alt="The finished robot in the lab, with sorted objects in its collection bin" width="1200" height="1600" loading="lazy">
+            <figcaption>Final robot in the lab with objects in the collection chassis</figcaption>
+          </figure>
+        </div>
+
+        <div class="callout">
+          <h3>The fix: a robot too front-heavy to climb</h3>
+          <p>After our first full assembly, the robot couldn't get up the ramp or the teeter-totter.</p>
+          <div class="route">
+            <div class="stop"><b>Symptom</b><p>Stalled on both inclines. Changing wheel diameter and approach angle didn't help.</p></div>
+            <div class="stop"><b>Diagnosis</b><p>The gear trains and scooper sat at the front, but the driven wheels were at the back. The motors couldn't get enough traction to push the front load uphill.</p></div>
+            <div class="stop"><b>Quick fix</b><p>A battery pack as a counterweight worked, but added weight to a robot meant to be light.</p></div>
+            <div class="stop fix"><b>Root-cause fix</b><p>I moved the driven wheels directly under the front load. The robot then cleared both obstacles reliably.</p></div>
+          </div>
+        </div>
+
+        <div>
+          <h3>Where we started</h3>
+          <p>Our first full CAD assembly, before testing changed the design.</p>
+          <div class="grid3 evo">
+            <figure><img src="img/cad-initial-lift.jpg" alt="Early CAD of the robot's lift towers in front and side views" width="860" height="776" loading="lazy"><figcaption>Early lift towers, front and side views</figcaption></figure>
+            <figure><img src="img/cad-initial-sorter.jpg" alt="Early CAD of the sorting chute with two servo-driven arms" width="838" height="632" loading="lazy"><figcaption>Early sorter with two servo-driven arms</figcaption></figure>
+            <figure><img src="img/cad-initial-base.jpg" alt="Early CAD of the drive base with DC motor gear train and roller scooper" width="1140" height="660" loading="lazy"><figcaption>Early drive base: DC motor gear train and scooper</figcaption></figure>
+          </div>
+        </div>
+
+        <div>
+          <h3>Parts I drew and made</h3>
+          <p>I drew these parts in SolidWorks to ASME Y14.5 standards, with title-block tolerances of ±0.01 in on two-place dimensions, then made them myself. Click a drawing to see it full size.</p>
+          <div class="grid3 evo">
+            <figure><a href="img/drawing-lift-spool.jpg"><img src="img/drawing-lift-spool.jpg" alt="Engineering drawing of the lift spool" width="1800" height="1380" loading="lazy"></a><figcaption>Lift spool: PLA, 3D printed</figcaption></figure>
+            <figure><a href="img/drawing-dowel-holder.jpg"><img src="img/drawing-dowel-holder.jpg" alt="Engineering drawing of the chassis dowel holder" width="1800" height="1380" loading="lazy"></a><figcaption>Chassis dowel holder: aluminum, lathed, 8-32 tapped hole</figcaption></figure>
+            <figure><a href="img/drawing-bracket.jpg"><img src="img/drawing-bracket.jpg" alt="Engineering drawing of the small dowel holder bracket" width="1800" height="1380" loading="lazy"></a><figcaption>Dowel holder bracket: aluminum, milled, four 8-32 tapped holes</figcaption></figure>
+          </div>
+        </div>
+
+        <div>
+          <h3>Result</h3>
+          <div class="nums">
+            <div class="num hi"><b>6th</b><span>place in the team competition</span></div>
+            <div class="num"><b>2 of 3</b><span>obstacles cleared: ramp and teeter-totter</span></div>
+            <div class="num"><b>5 min</b><span>per timed competition round</span></div>
+          </div>
+          <p>We ran out of time in the 5-minute round before reaching the limbo bar.</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="sheet" id="mechatronics">
+      <header class="sheetHead">
+        <h2>Embedded systems and mechatronics</h2>
+        <div class="tb">
+          <div><span>Course</span><b>ENGS 28, Embedded Systems</b></div>
+          <div><span>Term</span><b>Winter 2025</b></div>
+          <div><span>Hardware</span><b>STM32 Nucleo</b></div>
+          <div><span>Language</span><b>C, register level</b></div>
+        </div>
+      </header>
+      <div class="sheetBody">
+        <div class="grid2">
+          <figure>
+            <video src="vid/motor-rpm.mp4" poster="img/motor-rpm-poster.jpg" muted loop playsinline autoplay preload="metadata" width="960" height="540" aria-label="Turning a potentiometer changes the DC motor's speed, with RPM shown on a seven-segment display"></video>
+            <figcaption>Potentiometer sets DC motor speed and direction; the optical sensor's RPM reading shows on the display</figcaption>
+          </figure>
+          <figure>
+            <video src="vid/solar-tracker.mp4" poster="img/solar-tracker-poster.jpg" muted loop playsinline autoplay preload="metadata" width="960" height="540" aria-label="Servo solar tracker turning toward a light source, with its angle on a seven-segment display"></video>
+            <figcaption>Closed-loop servo solar tracker following a light, with its angle shown on the display</figcaption>
+          </figure>
+        </div>
+        <div class="cols flip">
+          <div>
+            <p>A lab course in programming ARM microcontrollers in C without high-level libraries. Each lab paired a device driver I wrote with real sensors and actuators on a breadboard.</p>
+            <ul class="tight">
+              <li><span class="label">Temperature controller.</span> A thermostat interface for a climate-control unit, with modular ADC and I2C display drivers and a TMP235 sensor sampled on a timer interrupt</li>
+              <li><span class="label">DC motor control.</span> PWM through a TB6612 driver and a 9V-to-5V regulator. I checked the PWM signals on an oscilloscope before connecting the high-current motor</li>
+              <li><span class="label">Accelerometer.</span> Two devices on one I2C bus, debugged by decoding the bus traffic. Tilt was computed and checked against a phone</li>
+              <li><span class="label">Solar tracker.</span> Photocells measured with a multimeter against datasheet values, then used in a closed-loop servo controller</li>
+              <li><span class="label">Chip-to-chip.</span> With a partner, a register set and two-way I2C protocol linking two microcontrollers</li>
+            </ul>
+            <ul class="chips" aria-label="Tools used">
+              <li>Multimeter</li><li>Oscilloscope</li><li>Logic analyzer</li><li>PWM</li><li>ADC</li><li>I2C</li><li>Interrupts</li>
+            </ul>
+          </div>
+          <figure>
+            <img src="img/motor-lab.jpg" alt="Breadboard with an STM32 Nucleo, TB6612 motor driver, voltage regulator board, potentiometer and a geared DC motor with optical speed sensor" width="900" height="1600" loading="lazy" style="aspect-ratio:4/5;object-fit:cover;object-position:50% 45%">
+            <figcaption>Motor control build: Nucleo, TB6612 driver, regulator and optical speed sensor</figcaption>
+          </figure>
+        </div>
+      </div>
+    </article>
+
+    <article class="sheet" id="produce">
+      <header class="sheetHead">
+        <h2>Countertop produce preservation device</h2>
+        <div class="tb">
+          <div><span>Type</span><b>Capstone, Fall 2025</b></div>
+          <div><span>Research</span><b>31 surveys, 3 interviews</b></div>
+          <div><span>Tools</span><b>SolidWorks, Arduino</b></div>
+          <div><span>Presented to</span><b>2 sponsors, 5 faculty</b></div>
+        </div>
+      </header>
+      <div class="sheetBody">
+        <div class="cols">
+          <div>
+            <p>Fruit ripens faster because it releases ethylene gas. We set out to design a countertop device that removes ethylene to slow ripening. We turned 31 survey responses and 3 interviews into consumer and system requirements.</p>
+            <p>We built and tested two filtration prototypes. One used potassium permanganate and the other used TiO<sub>2</sub>/UV photocatalysis. We compared them on performance, filter replacement, waste and cost. Test chambers held marked bananas, with Arduino data loggers recording conditions inside, and we tracked ripening through repeated mass-loss measurements.</p>
+            <h3>My role</h3>
+            <p>I built and assembled the sealed test boxes and ran the ripeness tests on our test fruit. Once we had a handheld ethylene detector, I took the readings that compared each filter's performance against the control box.</p>
+            <div class="nums">
+              <div class="num hi"><b>7.3 g</b><span>less total mass loss with the final prototype</span></div>
+              <div class="num"><b>2</b><span>filtration methods built and compared</span></div>
+            </div>
+          </div>
+          <figure>
+            <img src="img/produce-prototype.jpg" alt="3D-printed filter housing with a fan, inside a sealed test chamber with an Arduino data logger and a banana" width="1600" height="1200" loading="lazy">
+            <figcaption>3D-printed filtration unit inside a sealed test chamber</figcaption>
+          </figure>
+        </div>
+        <div class="grid3">
+          <figure class="tall"><img src="img/produce-test-rig.jpg" alt="Test setup with a filter column, tubing, an adjustable power supply and a sealed chamber" width="1200" height="1600" loading="lazy"><figcaption>Potassium permanganate test rig</figcaption></figure>
+          <figure class="tall"><img src="img/produce-control.jpg" alt="Control chamber with a banana marked for measurements and an Arduino data logger" width="1200" height="1600" loading="lazy"><figcaption>Control chamber for comparison</figcaption></figure>
+          <figure><img src="img/produce-enclosures.jpg" alt="CAD concepts for two consumer enclosures and one design for manufacturing" width="808" height="448" loading="lazy"><figcaption>Consumer enclosure concepts and a design for manufacturing</figcaption></figure>
+        </div>
+      </div>
+    </article>
+
+    <article class="sheet" id="bridge">
+      <header class="sheetHead">
+        <h2>Truss bridge: FEA vs. load test</h2>
+        <div class="tb">
+          <div><span>Course</span><b>Solid Mechanics</b></div>
+          <div><span>Term</span><b>Fall 2025</b></div>
+          <div><span>Tools</span><b>SolidWorks FEA</b></div>
+          <div><span>Material</span><b>Plywood</b></div>
+        </div>
+      </header>
+      <div class="sheetBody">
+        <div class="cols flip">
+          <div style="display:grid;gap:14px;align-content:start">
+            <figure><img src="img/bridge-drawing.jpg" alt="Engineering drawing of the plywood truss bridge with dimensions and an isometric view" width="812" height="628" loading="lazy"><figcaption>Assembly drawing, 460 mm span</figcaption></figure>
+            <figure><img src="img/bridge-failure.jpg" alt="FEA stress plot with a hotspot at a truss joint beside photos of the bridge cracking at the same joint" width="802" height="444" loading="lazy"><figcaption>FEA hotspot vs. cracks after testing</figcaption></figure>
+          </div>
+          <div>
+            <p>We went through three CAD iterations of a plywood truss designed for strength at low weight. FEA predicted the failure point at a collinear truss joint. We built it and loaded it until it broke.</p>
+            <div class="nums">
+              <div class="num"><b>7.1 kN</b><span>predicted failure load</span></div>
+              <div class="num hi"><b>14.93 kN</b><span>measured failure load</span></div>
+            </div>
+            <p>The bridge cracked exactly where the simulation said it would. It held about twice the predicted load, so the model was conservative.</p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</main>
+
+<section class="band" id="about" style="background:var(--tint)">
+  <div class="wrap">
+    <div class="about">
+      <div>
+        <h2>About me</h2>
+      </div>
+      <div>
+        <p>I'm a mechanical engineering student at Dartmouth's Thayer School of Engineering, and I'm happiest with my hands on hardware. Outside the shop, I've worked as a mechanical engineering intern at the New Jersey Department of Environmental Protection. There I investigated abandoned mine sites and built a standardized workflow for pulling hazard data out of historical records. I also interned at a towing and cargo startup, where I built an optimization model that improved driver utilization by 25%.</p>
+      </div>
+    </div>
+    <div class="skills" style="margin-top:clamp(24px,3vw,40px)">
+      <div><h3>CAD and fabrication</h3><ul class="tight"><li>SolidWorks and FEA</li><li>Engineering drawings</li><li>Mill and lathe</li><li>3D printing, laser cutting</li></ul></div>
+      <div><h3>Electronics</h3><ul class="tight"><li>STM32 and Arduino</li><li>Sensors, motors, servos</li><li>Breadboard prototyping</li><li>Multimeter, oscilloscope</li></ul></div>
+      <div><h3>Testing</h3><ul class="tight"><li>Diagnostic testing</li><li>Failure analysis</li><li>Experimental validation</li><li>Technical documentation</li></ul></div>
+      <div><h3>Programming</h3><ul class="tight"><li>C (embedded)</li><li>Python, MATLAB, R</li><li>CVXPY, Gurobi</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<footer class="band" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Let's talk</h2>
+      <p>I'm looking for full-time mechanical, product design and hardware roles starting in 2027.</p>
+    </div>
+    <div class="contact">
+      <a class="btn" href="https://www.linkedin.com/in/yuliza-tovar-y04">Connect on LinkedIn</a>
+      <span>tovarberenice546@gmail.com</span>
+    </div>
+  </div>
+  <div class="wrap"><p class="small">Team projects are credited to their teams. My own contributions are described on each project.</p></div>
+</footer>
+
+<script>
+{
+  const rm = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const vids = document.querySelectorAll('video');
+  const apply = () => vids.forEach(v => {
+    if (rm.matches) { v.pause(); v.controls = true; }
+    else { v.controls = false; const p = v.play(); if (p && p.catch) p.catch(() => { v.controls = true; }); }
+  });
+  apply();
+  if (rm.addEventListener) rm.addEventListener('change', apply);
+}
+</script>
+</body>
+</html>
